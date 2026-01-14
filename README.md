@@ -5,13 +5,17 @@ Este repositorio contiene la solución a la prueba técnica de MLOps. El objetiv
 ## Estructura del Proyecto
 ```
 .
+├── .github/            # Workflows de GitHub Actions
 ├── data/               # Datos crudos (movies.csv)
 ├── src/                # Código fuente
+│   ├── api.py          # API REST con FastAPI
+│   ├── config.py       # Configuraciones y constantes
 │   ├── data_quality.py # Validaciones de datos
 │   ├── train.py        # Entrenamiento del modelo
 │   └── evaluate.py     # Evaluación y Quality Gate
 ├── pipelines/          # Definición de Pipelines CI/CD
-├── artifacts/          # Metadatos generados (modelo, datos test) - Ignorado en git real
+│   └── azure-pipelines.yml
+├── artifacts/          # Metadatos generados (modelo, datos test)
 └── requirements.txt    # Dependencias
 ```
 
