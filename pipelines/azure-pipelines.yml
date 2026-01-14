@@ -1,0 +1,28 @@
+trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.8'
+  displayName: 'Use Python 3.8'
+
+- script: |
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+  displayName: 'Install Dependencies'
+
+- script: |
+    python -m src.data_quality
+  displayName: 'Data Quality Checks'
+
+- script: |
+    python -m src.train
+  displayName: 'Train Model'
+
+- script: |
+    python -m src.evaluate
+  displayName: 'Evaluate Model'
